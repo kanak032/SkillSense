@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { X, Sparkles, RefreshCw, CheckCircle } from 'lucide-react';
 import { ProjectStatus } from '@/types';
 import type { GeneratedProject } from '@/types';
@@ -76,7 +76,7 @@ export default function GenerateProjectModal({
 
   const handleAccept = async () => {
     if (generatedProject) {
-      const pId = generatedProject.projectId || (generatedProject as any).project_id;
+      const pId = generatedProject.projectId || (generatedProject as { project_id?: string }).project_id;
       if (!pId) {
         setError('Project ID is missing. Cannot accept project.');
         return;
